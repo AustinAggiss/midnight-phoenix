@@ -1,0 +1,567 @@
+/**
+ * @name Midnight OLED
+ * @description Midnight's rounded floating-panel layout paired with Discord's original OLED Black (Onyx) color scheme: pure #000000 OLED panels over a #070709 canvas, subtle zinc borders, original Discord Blurple (#5865f2) accent, and Discord status colors.
+ * @version 2.15.0
+ * @author refact0r (Phoenix OLED port)
+ * @source https://github.com/refact0r/midnight-discord
+ * @tags minimal, dark, oled, onyx
+ * @mode dark
+ * @param gap number 12 4..18 Panel gap
+ * @param round number 16 0..24 Corners
+ * @param accent color #5865f2 Accent
+ */
+
+@font-face {
+  font-family: "gg sans";
+  src: local("Figtree");
+}
+
+:root {
+  /* Original Discord OLED Black (Onyx) palette (prefixed --mn-* so they don't collide with Sunbird's --bg-1..4 aliases) */
+  --mn-bg-panel: #000000;
+  --mn-bg-frame: #070709;
+  --mn-bg-surface: #121214;
+  --mn-bg-btn: #1a1a1e;
+  --mn-bg-btn-active: #25252b;
+
+  --mn-hover: hsla(0, 0%, 100%, 0.05);
+  --mn-active: hsla(0, 0%, 100%, 0.09);
+  --mn-msg-hover: hsla(0, 0%, 100%, 0.03);
+
+  --mn-border-light: #16161a;
+  --mn-border: #1e1e23;
+  --mn-border-hover: #32323a;
+  --mn-btn-border: hsla(0, 0%, 100%, 0.1);
+
+  /* Original Discord neutral typography */
+  --mn-text-0: #ffffff;
+  --mn-text-1: #f2f3f5;
+  --mn-text-2: #dbdee1;
+  --mn-text-3: #b5bac1;
+  --mn-text-4: #949ba4;
+  --mn-text-5: #5c5e66;
+
+  /* Original Discord status & semantic colors */
+  --mn-green: #23a55a;
+  --mn-red: #f23f42;
+  --mn-red-btn: #da373c;
+  --mn-red-hover: #a12829;
+  --mn-yellow: #f0b232;
+  --mn-purple: #593695;
+
+  /* Sunbird base aliases */
+  --bg-tertiary: var(--mn-bg-panel);
+  --bg-secondary: var(--mn-bg-panel);
+  --bg-primary: var(--mn-bg-panel);
+  --bg-elevated: var(--mn-bg-surface);
+  --accent-color: var(--param-accent);
+  --text-normal: var(--mn-text-2);
+  --text-muted: var(--mn-text-4);
+  --ui-border-color: var(--mn-border);
+
+  /* Surfaces: pure OLED black panels (#000000) inside Onyx frame (#070709) with #121214 elevated cards/inputs */
+  --app-frame-background: var(--mn-bg-frame);
+  --app-frame-border: #00000000;
+  --border-subtle: #00000000;
+  --border-muted: var(--mn-border-light);
+  --border-normal: var(--mn-border);
+  --border-strong: var(--mn-border);
+  --border-focus: var(--param-accent);
+
+  --background-base-lowest: var(--mn-bg-panel);
+  --background-base-lower: var(--mn-bg-panel);
+  --background-base-low: var(--mn-bg-panel);
+  --background-tertiary: var(--mn-bg-panel);
+  --background-secondary: var(--mn-bg-panel);
+  --background-primary: var(--mn-bg-panel);
+  --chat-background-default: var(--mn-bg-panel);
+  --home-background: var(--mn-bg-frame);
+  --modal-background: var(--mn-bg-frame);
+  --modal-footer-background: var(--mn-bg-panel);
+
+  --background-secondary-alt: var(--mn-bg-surface);
+  --background-surface-high: var(--mn-bg-surface);
+  --background-surface-higher: var(--mn-bg-surface);
+  --background-surface-highest: var(--mn-bg-btn);
+  --background-floating: var(--mn-bg-surface);
+  --bg-surface-overlay: var(--mn-bg-surface);
+  --bg-surface-raised: var(--mn-bg-surface);
+  --background-code: var(--mn-bg-surface);
+  --card-background-default: var(--mn-bg-surface);
+  --card-primary-bg: var(--mn-bg-surface);
+  --card-secondary-bg: var(--mn-bg-btn);
+  --background-accent: var(--mn-bg-btn);
+
+  /* Inputs & chat composer */
+  --input-background-default: var(--mn-bg-surface);
+  --input-border-default: var(--mn-border-light);
+  --input-border-hover: var(--mn-border);
+  --input-border-active: var(--param-accent);
+  --input-icon-default: var(--mn-text-4);
+  --input-placeholder-text-default: var(--mn-text-5);
+  --input-text-default: var(--mn-text-2);
+  --chat-input-container-background: var(--mn-bg-surface);
+  --channeltextarea-background: var(--mn-bg-surface);
+
+  /* Interactive states & modifiers */
+  --background-mod-muted: var(--mn-hover);
+  --background-mod-subtle: var(--mn-hover);
+  --background-mod-normal: var(--mn-bg-btn);
+  --background-mod-strong: var(--mn-bg-btn-active);
+  --background-modifier-hover: var(--mn-hover);
+  --background-modifier-active: var(--mn-active);
+  --background-modifier-selected: var(--mn-active);
+  --interactive-background-hover: var(--mn-hover);
+  --interactive-background-active: var(--mn-active);
+  --interactive-background-selected: var(--mn-active);
+  --message-background-hover: var(--mn-msg-hover);
+  --background-scrim: hsla(0, 0%, 0%, 0.78);
+  --background-scrim-lightbox: hsla(0, 0%, 0%, 0.92);
+
+  /* Typography & icons */
+  --text-default: var(--mn-text-2);
+  --text-strong: var(--mn-text-1);
+  --header-primary: var(--mn-text-1);
+  --header-secondary: var(--mn-text-4);
+  --text-subtle: var(--mn-text-4);
+  --text-muted: var(--mn-text-5);
+  --chat-text-muted: var(--mn-text-5);
+  --channels-default: var(--mn-text-4);
+  --channel-icon: var(--mn-text-4);
+  --icon-default: var(--mn-text-3);
+  --icon-strong: var(--mn-text-1);
+  --icon-subtle: var(--mn-text-4);
+  --icon-muted: var(--mn-text-5);
+  --interactive-text-default: var(--mn-text-3);
+  --interactive-text-hover: var(--mn-text-1);
+  --interactive-text-active: var(--mn-text-1);
+  --interactive-icon-default: var(--mn-text-3);
+  --interactive-icon-hover: var(--mn-text-1);
+  --interactive-icon-active: var(--mn-text-1);
+  --interactive-muted: var(--mn-text-5);
+  --textbox-markdown-syntax: var(--mn-text-4);
+  --spine-default: var(--mn-text-5);
+
+  /* Accent, mentions, badges & controls */
+  --background-brand: var(--param-accent);
+  --brand-500: var(--param-accent);
+  --text-brand: var(--param-accent);
+  --icon-brand: var(--param-accent);
+  --text-link: #00a8fc;
+  --control-brand-foreground: var(--param-accent);
+  --control-brand-foreground-new: var(--param-accent);
+  --focus-primary: var(--param-accent);
+  --mention-foreground: #c9cdfb;
+  --mention-background: color-mix(in hsl, var(--param-accent), transparent 82%);
+  --message-mentioned-background-default: color-mix(in hsl, var(--mn-yellow), transparent 90%);
+  --message-mentioned-background-hover: color-mix(in hsl, var(--mn-yellow), transparent 94%);
+  --message-highlight-background-default: color-mix(in hsl, var(--param-accent), transparent 90%);
+  --message-highlight-background-hover: color-mix(in hsl, var(--param-accent), transparent 94%);
+
+  --badge-background-default: var(--mn-red);
+  --badge-text-default: var(--mn-text-0);
+  --badge-notification-background: var(--mn-red);
+  --background-feedback-notification: var(--mn-red);
+  --icon-voice-muted: var(--mn-red);
+
+  --control-primary-background-default: var(--param-accent);
+  --control-primary-border-default: var(--mn-btn-border);
+  --control-primary-text-default: var(--mn-text-0);
+  --control-primary-icon-default: var(--mn-text-0);
+  --button-filled-brand-background: var(--param-accent);
+  --button-filled-brand-text: var(--mn-text-0);
+
+  --control-secondary-background-default: var(--mn-bg-btn);
+  --control-secondary-background-hover: var(--mn-bg-btn-active);
+  --control-secondary-background-active: var(--mn-text-5);
+  --control-secondary-border-default: var(--mn-border-light);
+  --control-secondary-border-hover: var(--mn-border);
+  --control-secondary-text-default: var(--mn-text-2);
+  --control-secondary-text-hover: var(--mn-text-1);
+  --control-secondary-icon-default: var(--mn-text-3);
+  --control-secondary-icon-hover: var(--mn-text-1);
+  --button-outline-primary-text: var(--mn-text-1);
+
+  --control-critical-primary-background-default: var(--mn-red-btn);
+  --control-critical-primary-background-hover: var(--mn-red-hover);
+  --control-critical-primary-text-default: var(--mn-text-0);
+  --control-critical-secondary-background-default: var(--mn-bg-btn);
+  --control-critical-secondary-background-hover: var(--mn-bg-btn-active);
+  --control-critical-secondary-text-default: var(--mn-red);
+  --control-critical-secondary-icon-default: var(--mn-red);
+
+  --switch-background-default: var(--mn-bg-btn-active);
+  --switch-background-selected-default: var(--mn-green);
+  --switch-thumb-background-default: var(--mn-text-1);
+  --switch-thumb-background-selected-default: var(--mn-text-0);
+  --checkbox-background-default: var(--mn-bg-btn);
+  --checkbox-background-hover: var(--mn-bg-btn-active);
+  --checkbox-background-selected-default: var(--param-accent);
+  --checkbox-icon-active: var(--mn-text-0);
+  --slider-indicator-background: var(--param-accent);
+  --slider-track-background: var(--mn-bg-btn-active);
+  --progressbar-indicator-background: var(--param-accent);
+  --progressbar-track-background: var(--mn-bg-btn);
+
+  /* Reactions & scrollbars */
+  --reaction-background-default: var(--mn-bg-surface);
+  --reaction-background-hover: var(--mn-bg-btn);
+  --reaction-background-active: var(--mn-bg-btn-active);
+  --reaction-background-reacted-default: color-mix(in hsl, var(--param-accent), transparent 82%);
+  --reaction-background-reacted-hover: color-mix(in hsl, var(--param-accent), transparent 72%);
+  --reaction-border-default: var(--mn-border-light);
+  --reaction-border-hover: var(--mn-border);
+  --reaction-border-reacted-default: var(--param-accent);
+  --reaction-text-default: var(--mn-text-3);
+  --reaction-text-hover: var(--mn-text-1);
+  --reaction-text-reacted-default: var(--mn-text-1);
+  --scrollbar-auto-thumb: var(--mn-bg-btn-active);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-thumb: var(--mn-bg-btn-active);
+  --scrollbar-thin-track: transparent;
+
+  /* Status & feedback */
+  --status-online: var(--mn-green);
+  --status-positive: var(--mn-green);
+  --status-speaking: var(--mn-green);
+  --icon-status-online: var(--mn-green);
+  --text-status-online: var(--mn-green);
+  --status-danger: var(--mn-red);
+  --icon-status-dnd: var(--mn-red);
+  --text-status-dnd: var(--mn-red);
+  --status-warning: var(--mn-yellow);
+  --icon-status-idle: var(--mn-yellow);
+  --text-status-idle: var(--mn-yellow);
+  --icon-status-offline: var(--mn-text-4);
+  --text-status-offline: var(--mn-text-4);
+  --background-feedback-positive: color-mix(in hsl, var(--mn-green), transparent 82%);
+  --background-feedback-critical: color-mix(in hsl, var(--mn-red), transparent 82%);
+  --background-feedback-warning: color-mix(in hsl, var(--mn-yellow), transparent 82%);
+  --background-feedback-info: color-mix(in hsl, var(--param-accent), transparent 82%);
+  --text-feedback-positive: var(--mn-green);
+  --text-feedback-critical: var(--mn-red);
+  --text-feedback-warning: var(--mn-yellow);
+  --text-feedback-info: var(--param-accent);
+
+  /* User profile */
+  --user-profile-border: var(--mn-border);
+  --user-profile-overlay-background: var(--mn-bg-panel);
+  --user-profile-overlay-background-hover: var(--mn-hover);
+  --user-profile-toolbar-background: var(--mn-bg-surface);
+  --user-profile-toolbar-border: var(--mn-border);
+}
+
+/* --- Outer frame & minimal top bar (Onyx #070709 canvas, panels start at y=32) --- */
+
+#root,
+#workspace,
+#app-title,
+#title-bar,
+#app-body,
+#app-body > div {
+  background: var(--mn-bg-frame);
+}
+
+#app-body > div > div {
+  background-tint: #00000000;
+}
+
+#app-title {
+  height: 31px;
+}
+
+#title-bar {
+  height: 31px;
+  border-bottom-width: 0;
+}
+
+/* Hide redundant center title text, nav arrows, and bug-reporter/help button to match Midnight */
+#title-bar #app-title,
+#nav-back,
+#nav-forward,
+#bug-reporter {
+  display: none;
+}
+
+/* Midnight macOS-style window control dots in original Discord semantic colors (28px center-to-center) */
+#window-controls {
+  gap: 14px;
+  padding-right: 14px;
+  align-items: center;
+}
+
+#win-minimize,
+#win-maximize,
+#win-close {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background-tint: #00000000;
+}
+
+#win-minimize svg,
+#win-maximize svg,
+#win-close svg {
+  display: none;
+}
+
+#win-minimize {
+  background: var(--mn-yellow);
+}
+
+#win-maximize {
+  background: var(--mn-green);
+  margin-left: 10px;
+}
+
+#win-close {
+  background: var(--mn-red);
+  margin-left: 10px;
+}
+
+#win-minimize:hover,
+#win-maximize:hover,
+#win-close:hover {
+  opacity: 0.72;
+}
+
+/* --- Layout: Midnight floating pure-OLED panels with uniform 12px gaps & hover borders --- */
+
+#app-body {
+  padding: 0 var(--param-gap)px var(--param-gap)px var(--param-gap)px;
+}
+
+/* Server rail as its own floating rounded OLED panel (72px native width: centered icons + 100% visible unread/selected pills) */
+#rail-nav {
+  width: 72px;
+  padding-right: 0;
+  padding-bottom: 32px;
+}
+
+#rail-nav,
+#rail-nav > div {
+  background-tint: #00000000;
+}
+
+#rail {
+  width: 72px;
+  margin-top: 1px;
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+/* Subtle separator 8px below the Home icon */
+#home {
+  height: 48px;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  border-color: var(--mn-border);
+  border-bottom-width: 1px;
+}
+
+#rail:hover {
+  border-color: var(--mn-border-hover);
+}
+
+#streamer-mode-notice {
+  margin-bottom: var(--param-gap)px;
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+}
+
+/* Sidebar (server/DM header + channel/DM list): exact 12px gap after 72px rail and exact 12px gap before chat */
+#sidebar-nav {
+  width: auto;
+  margin-left: 11px;
+  margin-right: var(--param-gap)px;
+  padding-bottom: 18px;
+}
+
+#sidebar-nav,
+#sidebar-nav > div {
+  background-tint: #00000000;
+}
+
+#sidebar-nav > div > div {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  overflow: hidden;
+}
+
+#guild-header-row {
+  border-bottom-width: 1px;
+  border-radius: var(--param-round)px var(--param-round)px 0 0;
+}
+
+#dm-header {
+  border-bottom-width: 1px;
+  border-radius: var(--param-round)px var(--param-round)px 0 0;
+}
+
+#sidebar-nav > div > div[id]:not(#guild-header-row):not(#dm-header):not(#dm-list-box) {
+  position: relative;
+  left: 1px;
+}
+
+#sidebar-nav > div > div:not(#guild-header-row):not(#dm-header) {
+  border-top-width: 0;
+  border-radius: 0 0 var(--param-round)px var(--param-round)px;
+}
+
+/* User panel aligned flush with #rail left edge and #sidebar-nav right edge, leaving exact 12px gap to chat */
+#user-panels-host {
+  left: 0;
+  right: var(--param-gap)px;
+  bottom: 0;
+  width: auto;
+  padding: 0;
+}
+
+#user-panels {
+  width: auto;
+}
+
+/* Friends view: 3 separate floating OLED cards (header bar, friends list, Active Now) with exact 12px #070709 gutters */
+#friends-main {
+  background: var(--mn-bg-frame);
+  border-width: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+#friends-main > div {
+  background: var(--mn-bg-frame);
+  background-tint: #00000000;
+}
+
+#friends-main > #el > #el {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  margin-left: -16px;
+  margin-right: -48px;
+  padding-left: 16px;
+  padding-right: 48px;
+  overflow: hidden;
+}
+
+#friends-tab-panel {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+  height: auto;
+  margin-top: var(--param-gap)px;
+  margin-bottom: 0;
+}
+
+#friends-active-now {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+  height: auto;
+  margin-top: var(--param-gap)px;
+  margin-left: var(--param-gap)px;
+  margin-bottom: 0;
+}
+
+/* Main chat, threads, forum, and member list gaps */
+#chat-pane {
+  margin-top: var(--param-gap)px;
+}
+
+#thread-pane {
+  padding-bottom: var(--param-gap)px;
+}
+
+#forum-page {
+  position: absolute;
+  inset: var(--param-gap)px 0 0 0;
+  width: auto;
+  height: auto;
+}
+
+#member-list {
+  position: absolute;
+  inset: var(--param-gap)px 0 0 var(--param-gap)px;
+  width: auto;
+  height: auto;
+}
+
+/* Shared Midnight OLED floating card chrome */
+#channel-header,
+#thread-header,
+#chat-pane,
+#forum-page,
+#member-list,
+#user-panels {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+}
+
+/* Signature Midnight border highlight when hovering panels */
+#channel-header:hover,
+#thread-header:hover,
+#chat-pane:hover,
+#forum-page:hover,
+#member-list:hover,
+#user-panels:hover,
+#friends-main > #el > #el:hover,
+#friends-tab-panel:hover,
+#friends-active-now:hover,
+#guild-header-row:hover,
+#dm-header:hover,
+#dm-list-box:hover {
+  border-color: var(--mn-border-hover);
+}
+
+/* Composer outer backing blends seamlessly into #chat-pane; #composer-scroller is the ~48px Onyx message box */
+#composer-backing {
+  background: var(--mn-bg-panel);
+  border-width: 0;
+  border-radius: 0 0 var(--param-round)px var(--param-round)px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#composer-scroller {
+  background: var(--mn-bg-surface);
+  border: 1px solid var(--mn-border);
+  border-radius: 10px;
+  min-height: 0;
+  height: 48px;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+}
+
+#composer-scroller > div {
+  position: relative;
+  top: -4px;
+  width: 99%;
+}
+
+#composer-field {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#composer-scroller:hover {
+  border-color: var(--mn-border-hover);
+}
+
+/* Floating unread/new messages pill */
+#new-messages-bar-frame {
+  margin-top: 6px;
+  border: 1px solid var(--mn-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
