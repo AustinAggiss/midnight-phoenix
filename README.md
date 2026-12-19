@@ -2,10 +2,11 @@
 
 A native **Discord Phoenix** port of [refact0r's Midnight](https://github.com/refact0r/midnight-discord) built for [Sunbird](https://github.com/sunbird-tools/sunbird), featuring rounded floating panels, uniform gutters, hover-highlighted borders, macOS-style window dots, and live-customizable Sunbird parameters.
 
-Includes two standalone variants:
+Includes three standalone variants (plus a live `matugen` template for Dux Modular Shell):
 
 - **[`midnight.theme.css`](./midnight.theme.css)** — Classic Midnight palette (`#16181d` recessed panels, `#1c1f26` cool blue-slate canvas, `#46aec5` cyan accent, pastel semantic colors).
 - **[`midnight-oled.theme.css`](./midnight-oled.theme.css)** — Original Discord OLED Black (Onyx) palette (`#000000` pure black panels, `#070709` Onyx canvas, `#121214` elevated inputs/cards, `#5865f2` Discord Blurple accent, native Discord status colors).
+- **[`midnight-dms.theme.css`](./midnight-dms.theme.css)** — Midnight DMS variant using an elevated-panel Material Design 3 palette (dark outer gutters, elevated floating cards, recessed composer/search inputs, compact tiling-WM top gap). Pairs with **[`matugen/midnight-dms.theme.css`](./matugen/midnight-dms.theme.css)** for automatic live recoloring with [Dux Modular Shell (DMS)](https://github.com/duxlabs-dev/dux-shell) / `matugen`.
 
 ---
 
@@ -40,12 +41,27 @@ Includes two standalone variants:
 ## Installation
 
 1. Install **[Sunbird](https://github.com/sunbird-tools/sunbird)** for Discord Phoenix.
-2. Download [`midnight.theme.css`](./midnight.theme.css) and/or [`midnight-oled.theme.css`](./midnight-oled.theme.css) and copy them into your Sunbird `themes` folder:
+2. Download [`midnight.theme.css`](./midnight.theme.css), [`midnight-oled.theme.css`](./midnight-oled.theme.css), and/or [`midnight-dms.theme.css`](./midnight-dms.theme.css) and copy them into your Sunbird `themes` folder:
    - **Linux:** `~/.local/share/discord-phoenix/sunbird/themes/`
    - **Windows:** `%APPDATA%\discord-phoenix\sunbird\themes\`
    - **macOS:** `~/Library/Application Support/discord-phoenix/sunbird/themes/`
-3. Open **Discord Phoenix (via Sunbird)** → **Settings** → **Sunbird** → **Themes**, and select **Midnight** or **Midnight OLED**.
-4. *(Optional)* Install the [Figtree](https://fonts.google.com/specimen/Figtree) font family on your system and restart Discord Phoenix for Midnight's typography.
+3. Open **Discord Phoenix (via Sunbird)** → **Settings** → **Sunbird** → **Themes**, and select **Midnight**, **Midnight OLED**, or **Midnight (DMS)**.
+4. *(Optional)* Install the [Figtree](https://fonts.google.com/specimen/Figtree) font family on your system and restart Discord Phoenix for Midnight's typography. *(On Linux/fontconfig, prefer static weights like `Medium` / `SemiBold` / `Bold` over the variable TTF, whose default axis weight is `300 Light`.)*
+
+### Dux Modular Shell (DMS) / `matugen` Auto-Switching
+
+To keep **Midnight (DMS)** automatically synced with your desktop theme/wallpaper on Dux Modular Shell (or any `matugen` setup):
+
+1. Copy [`matugen/midnight-dms.theme.css`](./matugen/midnight-dms.theme.css) to `~/.config/matugen/templates/midnight-dms.theme.css`.
+2. Add a template block to `~/.config/matugen/config.toml` (using your absolute home path — `matugen` does not expand `~`):
+
+```toml
+[templates.sunbird_midnight]
+input_path = '/home/<user>/.config/matugen/templates/midnight-dms.theme.css'
+output_path = '/home/<user>/.local/share/discord-phoenix/sunbird/themes/midnight-dms.theme.css'
+```
+
+3. Select **Midnight (DMS)** in Sunbird's **Themes** tab. Sunbird watches the active `.theme.css` file every ~600ms, so changing your wallpaper or DMS color scheme recolors Discord Phoenix live with no restart.
 
 ---
 

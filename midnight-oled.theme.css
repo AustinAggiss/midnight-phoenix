@@ -335,14 +335,17 @@
 #rail-nav {
   width: 72px;
   padding-right: 0;
-  padding-bottom: 32px;
-}
-
-#rail-nav,
-#rail-nav > div {
+  padding-bottom: 12px;
+  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
+#rail-nav > div:not(#rail) {
+  background: #00000000;
+  background-tint: #00000000;
+}
+
+#rail-nav > #rail,
 #rail {
   width: 72px;
   margin-top: 1px;
@@ -352,6 +355,10 @@
   overflow: hidden;
   padding-top: 12px;
   padding-bottom: 8px;
+}
+
+#rail > div {
+  background-tint: #00000000;
 }
 
 /* Subtle separator 8px below the Home icon */
@@ -379,11 +386,13 @@
   width: auto;
   margin-left: 11px;
   margin-right: var(--param-gap)px;
-  padding-bottom: 18px;
+  padding-bottom: 19px;
+  background: var(--mn-bg-frame);
+  background-tint: #00000000;
 }
 
-#sidebar-nav,
 #sidebar-nav > div {
+  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
@@ -420,23 +429,43 @@
   bottom: 0;
   width: auto;
   padding: 0;
+  background: var(--mn-bg-frame);
+  background-tint: #00000000;
 }
 
 #user-panels {
   width: auto;
+  background: var(--mn-bg-panel);
+  background-tint: #00000000;
+}
+
+#user-panels > div {
+  background: var(--mn-bg-panel);
+  background-tint: #00000000;
 }
 
 /* Friends view: 3 separate floating OLED cards (header bar, friends list, Active Now) with exact 12px #070709 gutters */
 #friends-main {
   background: var(--mn-bg-frame);
+  background-tint: #00000000;
   border-width: 0;
   border-radius: 0;
   overflow: visible;
 }
 
-#friends-main > div {
+#friends-main > div,
+#friends-main > #el {
   background: var(--mn-bg-frame);
   background-tint: #00000000;
+  border-width: 0;
+  border-radius: var(--param-round)px;
+}
+
+#friends-main > #el > ::box {
+  background: var(--mn-bg-frame);
+  background-tint: #00000000;
+  border-width: 0;
+  border-radius: var(--param-round)px;
 }
 
 #friends-main > #el > #el {
@@ -448,6 +477,16 @@
   padding-left: 16px;
   padding-right: 48px;
   overflow: hidden;
+}
+
+#friends-main > #el > #el > ::box {
+  border-radius: var(--param-round)px;
+}
+
+#friends-main > #el > #el > div,
+#friends-main > #el > #el > #el {
+  background-tint: #00000000;
+  border-radius: var(--param-round)px;
 }
 
 #friends-tab-panel {
